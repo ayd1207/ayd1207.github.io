@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altan Yiğit Duran — Interactive Media Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Interaction Atlas (3D / Data Kümesi) Seçilen Kütüphane: Globe.gl -->
+    <script src="https://unpkg.com/globe.gl"></script>
+</head>
+<body>
+
+    <!-- TAM EKRAN 3B KÜRE SAHNESİ -->
+    <div id="globeCanvasWrapper">
+        <div id="globeViz" role="img" aria-label="Etkileşimli 3B proje küresi"></div>
+    </div>
+
+    <!-- 1. HEADER & NAVIGATION -->
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a href="#top" class="brand" aria-label="Ana Sayfaya Dön">
+                <span class="brand-orb" aria-hidden="true"></span>
+                <span class="brand-name">Altan Yiğit Duran</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü Aç/Kapat">
+                Menü
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Ana Menü">
+                <ul>
+                    <li><a href="#hero">3B Alan</a></li>
+                    <li><a href="#about">Hakkımda</a></li>
+                    <li><a href="#projects">Projeler</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="spatial-content">
+        <!-- 2. HERO (İLK KARŞILAŞMA + ETKİLEŞİM VAADİ) -->
+        <section class="hero-section" id="hero" aria-labelledby="heroHeading">
+            <div class="container hero-layout">
+                <div class="glass-panel hero-panel">
+                    <div class="premise-badges">
+                        <span class="badge">PREMISE 01: AGENCY</span>
+                        <span class="badge">PREMISE 02: RECIPROCITY</span>
+                    </div>
+                    <h1 id="heroHeading">Sürekli hareket halinde, keşfine anında karşılık veren bir alan.</h1>
+                    <p class="promise-copy">
+                        <strong>Etkileşim Vaadi:</strong> Kontrol tamamen sende (<strong>Agency</strong>). 3B küreyi
+                        döndürerek veya aşağıdaki proje noktalarından birini seçerek her hareketine ışık bağları ve canlı
+                        odakla tepki veren (<strong>Reciprocity</strong>) portfolyo deneyimini başlatabilirsin.
+                    </p>
+
+                    <!-- Erişilebilirlik Alternatifi: Klavye ve Buton Kontrolleri -->
+                    <div class="control-box" role="group" aria-label="3B Küre Kontrolleri">
+                        <div class="control-title">Proje Seç (Klavye: 1–5 veya Tıkla):</div>
+                        <div class="node-buttons" id="nodeButtons"></div>
+                        <div class="utility-row">
+                            <button type="button" class="btn-glass" id="toggleSpinBtn" aria-pressed="true">
+                                Dönüş: Açık
+                            </button>
+                            <button type="button" class="btn-glass" id="resetViewBtn">
+                                Genel Görünüm (0)
+                            </button>
+                            <button type="button" class="btn-glass" id="exploreModeBtn" aria-pressed="false">
+                                Sadece 3B Küreyi Gör
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Seçili Nokta Dinamik Diyalog Kartı -->
+                    <div class="inspector-box" id="inspectorCard" aria-live="polite">
+                        <div class="inspector-coord" id="inspectorMeta">SİSTEM AKTİF • 5 PROJE BAĞLANTISI</div>
+                        <h2 id="inspectorTitle">Keşfetmeye Başla</h2>
+                        <p id="inspectorDesc">
+                            3B küre üzerindeki parlak noktalara tıklayarak veya 1–5 tuşlarını kullanarak projelerim
+                            arasında doğrudan geçiş yapabilirsin.
+                        </p>
+                        <a href="#projects" class="btn-accent" id="inspectorLink">Tüm Projelere Git ↓</a>
+                    </div>
+                </div>
+
+                <div class="globe-legend">
+                    <span>Sürükle: 360° Çevir</span>
+                    <span>•</span>
+                    <span>Tekerlek: Yakınlaş</span>
+                    <span>•</span>
+                    <span>1–5 Tuşları: Projeye Odaklan</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ABOUT -->
+        <section class="section" id="about" aria-labelledby="aboutHeading">
+            <div class="container">
+                <div class="glass-panel about-panel">
+                    <div class="about-header">
+                        <span class="eyebrow">01 / KİMLİK</span>
+                        <h2 id="aboutHeading">Hakkımda</h2>
+                    </div>
+                    <div class="about-body">
+                        <p>
+                            <strong>Altan Yiğit Duran</strong> — Yaşar Üniversitesi <strong>Yeni Medya ve İletişim</strong>
+                            öğrencisiyim. Sabit ve tekdüze ekranlar yerine; hareket eden, tepki veren ve kullanıcıyı içine
+                            çeken dijital deneyimler üretiyorum. Bu portfolyo da durağan bir vitrin değil; istediğim gibi
+                            sürekli hareket halinde olan, senin keşfine anında karşılık veren bir alan.
+                        </p>
+                        <div class="meta-pills">
+                            <span>Yeni Medya ve İletişim</span>
+                            <span>Etkileşimli Web</span>
+                            <span>Globe.gl & 3B Deneyimler</span>
+                            <span>Oyun & Hareket Odaklı Tasarım</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PORTFOLIO / PROJECTS -->
+        <section class="section" id="projects" aria-labelledby="projectsHeading">
+            <div class="container">
+                <div class="glass-panel section-intro">
+                    <div>
+                        <span class="eyebrow">02 / ÇALIŞMALAR</span>
+                        <h2 id="projectsHeading">Portfolio & Projeler</h2>
+                    </div>
+                    <p>
+                        NMED 3203 boyunca ürettiğim tüm çalışmalar. Her kart ilgili projenin canlı sayfasına gider ve
+                        “3B Kürede Odakla” butonuyla sahnedeki kamerayı doğrudan o projeye yönlendirir.
+                    </p>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid"></div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT -->
+        <section class="section" id="contact" aria-labelledby="contactHeading">
+            <div class="container">
+                <div class="glass-panel contact-panel">
+                    <div>
+                        <span class="eyebrow">03 / BAĞLANTI KUR</span>
+                        <h2 id="contactHeading">İletişim</h2>
+                        <p>Projelerim hakkında konuşmak veya ortak üretim fikirleri için bana ulaşabilirsin.</p>
+                    </div>
+                    <div class="contact-list">
+                        <a href="mailto:yigitduran194@gmail.com" class="contact-row">
+                            <span>E-POSTA</span>
+                            <strong>yigitduran194@gmail.com</strong>
+                        </a>
+                        <a href="https://github.com/ayd1207" target="_blank" rel="noopener noreferrer" class="contact-row">
+                            <span>GITHUB</span>
+                            <strong>github.com/ayd1207</strong>
+                        </a>
+                        <a href="https://instagram.com/altanyigitduran" target="_blank" rel="noopener noreferrer" class="contact-row">
+                            <span>INSTAGRAM</span>
+                            <strong>@altanyigitduran</strong>
+                        </a>
+                        <a href="https://linkedin.com/in/altanyigitduran" target="_blank" rel="noopener noreferrer" class="contact-row">
+                            <span>LINKEDIN</span>
+                            <strong>altanyigitduran</strong>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 Altan Yiğit Duran — NMED 3203 Interactive Media Applications Lab.</p>
+            <div class="footer-right">
+                <span>Kütüphane: Globe.gl (Three.js) &bull; Font: DM Sans & Space Mono</span>
+                <a href="#top" class="back-top">Başa Dön ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sadece 3B Küreyi Gör Modundan Çıkış Butonu -->
+    <button type="button" class="floating-restore hidden" id="restorePanelsBtn">
+        Panelleri Göster
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
